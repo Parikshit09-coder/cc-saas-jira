@@ -7,16 +7,9 @@ const taskRoutes = require('./routes/tasks');
 const dns = require('dns');
 dns.setServers(['1.1.1.1', '8.8.8.8']);
 const app = express();
-// Middleware
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:4173',
-    process.env.FRONTEND_URL || '*'
-  ],
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+// Middleware — allow all origins (open SaaS, no auth)
+app.use(cors());
+app.options('*', cors()); // handle preflight for all routes
 app.use(express.json());
 
 // Health check
