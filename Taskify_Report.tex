@@ -1,0 +1,537 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{fancybox}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{times}
+\usepackage[left=1in,right=1in,top=1in,bottom=0.8in]{geometry}
+\usepackage{rotating}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amsfonts}
+\usepackage{float}
+\usepackage{eso-pic}
+
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{5\p@}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+       \LARGE\bfseries \space \thechapter. \space
+    \interlinepenalty\@M
+    \LARGE \bfseries #1\par\nobreak
+    \vskip 10\p@
+  }}
+  \makeatother
+
+\begin{document}
+\newpage
+\pagestyle{plain}
+\pagestyle{empty}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{}
+
+	\pagenumbering{gobble}
+	\thisfancyput(-0.0in,-10.0in){%
+\setlength{\unitlength}{1in}\framebox(6.7,10.2)}
+\begin{titlepage}
+
+\begin{center}
+
+\textbf{SCTR's Pune Institute of Computer Technology}\\
+\vspace{0.2cm}
+Dhankawadi, Pune\\
+A.Y. 2025--26
+
+\vspace{1cm}
+
+\begin{center}
+\large \textbf{CCL MINI ``SAAS'' PROJECT REPORT}
+
+\vspace{0.6cm}
+
+\normalsize ON
+\end{center}
+
+\vspace{0.8cm}
+
+\textbf{\Large ``Taskify: A Cloud-Native Collaborative Task Management SaaS Platform''}
+
+\vspace{1cm}
+
+\textbf{Submitted By}\\
+\vspace{0.3cm}
+
+Parikshit Desai\\
+Class: TE-09\\
+Roll No: 33122
+
+\vspace{1cm}
+
+\textbf{Under the guidance of}\\
+\vspace{0.2cm}
+Mr. Sachin Pande
+
+\vspace{2cm}
+
+\includegraphics[width=4cm]{pict_logo.png}
+
+\vspace{2cm}
+
+\textbf{DEPARTMENT OF INFORMATION TECHNOLOGY}\\
+PUNE INSTITUTE OF COMPUTER TECHNOLOGY\\
+SR. NO 27, PUNE-SATARA ROAD, DHANKAWADI\\
+PUNE -- 411 043.\\
+
+\vspace{0.5cm}
+
+AY: 2025--2026
+
+\end{center}
+
+\end{titlepage}
+
+%------------------------------------------------------------------------------
+%  Cover ends here
+%------------------------------------------------------------------------------
+
+%-----------------------------------Abstract------------------------------------------
+\newpage
+\pagestyle{plain}
+\begin{center}
+	\begin{LARGE}
+		\section*{Abstract}
+	\end{LARGE}
+\end{center}
+\vspace{0.5cm}
+
+{\normalsize
+\setlength{\baselineskip}{1.1\baselineskip}
+
+\noindent
+Taskify is a modern, cloud-native task management SaaS platform designed to streamline team collaboration and project tracking. Built on the MERN stack---MongoDB Atlas, Express.js, React 19 (with Vite), and Node.js---combined with Tailwind CSS for styling, the platform delivers a premium, Jira-inspired experience accessible entirely through the browser without any desktop installation.
+
+\vspace{0.3cm}
+
+\noindent
+The system implements a RESTful API architecture where an Express.js backend serves as the central data layer, communicating bidirectionally with a MongoDB Atlas cloud database for persistent task storage. The React-based frontend features a real-time Kanban board with native HTML5 drag-and-drop support, enabling users to visually manage tasks across three workflow stages: To Do, In Progress, and Done. Tasks can be assigned to predefined team members, prioritized across three levels, and enriched with threaded comments for in-context collaboration.
+
+\vspace{0.3cm}
+
+\noindent
+The platform is deployed using a split hosting strategy: the React frontend is hosted on Vercel's global edge network for maximum performance, while the Node.js backend is deployed on Render as a cloud web service. This architecture demonstrates the practical application of cloud computing fundamentals, including stateless REST APIs, NoSQL document storage, environment-based configuration, and continuous deployment via Git integration.
+
+\vspace{0.6cm}
+
+\noindent
+\textbf{Keywords:} Task Management, MERN Stack, Kanban Board, SaaS, REST API, MongoDB Atlas, React, Vercel, Cloud Computing
+}
+\addcontentsline{toc}{section}{Abstract}
+%---------------------------------Abstract ends---------------------------------------
+
+\newpage
+\section*{Abbreviations}
+\addcontentsline{toc}{section}{Abbreviations}
+
+\begin{tabular}{ll}
+SaaS  & Software as a Service \\
+API   & Application Programming Interface \\
+UI    & User Interface \\
+UX    & User Experience \\
+MERN  & MongoDB, Express, React, Node.js \\
+REST  & Representational State Transfer \\
+JSON  & JavaScript Object Notation \\
+HTTP  & Hypertext Transfer Protocol \\
+CRUD  & Create, Read, Update, Delete \\
+DB    & Database \\
+CSS   & Cascading Style Sheets \\
+CI/CD & Continuous Integration / Continuous Deployment \\
+\end{tabular}
+
+\newpage
+
+\thispagestyle{empty}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+
+\addcontentsline{toc}{section}{Contents}
+\tableofcontents
+
+%-----------------------------------Chapter 1 Introduction----------------------------
+\newpage
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\renewcommand{\headrulewidth}{0.5pt}
+\fancyhead[RO]{\textit{Taskify SaaS Platform}}
+\fancyhead[LO]{\textit{CC Mini Project Report}}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancyfoot[RO]{\textit{Dept. of Information Technology}}
+\fancyfoot[LO]{\textit{PICT, Pune}}
+\fancypagestyle{plain}{}
+
+\chapter{\centering{Introduction}}
+\begin{normalsize}
+
+%---------------- PURPOSE ----------------
+\section{Purpose}
+
+The purpose of the Taskify project is to develop a fully functional, cloud-backed task management web application that allows small teams to collaborate effectively. The system is designed to provide an intuitive visual interface for creating, assigning, and tracking tasks across a defined workflow lifecycle, thereby eliminating the overhead of heavyweight enterprise tools for smaller teams.
+
+%---------------- PROBLEM STATEMENT ----------------
+\section{Problem Statement}
+
+Modern software teams rely on project management tools to coordinate their work. However, existing solutions like Jira or Trello are either prohibitively complex for small teams or lack the data persistence and multi-user support necessary for real collaboration. Spreadsheets are used as a common workaround, but they lack real-time updates, structured workflows, and comment threads. There exists a clear need for a lightweight, cloud-hosted task manager that is simple to use yet backed by a robust, persistent data store.
+
+%---------------- OBJECTIVES ----------------
+\section{Objectives}
+
+\begin{itemize}
+    \item To design and develop a full-stack SaaS task management application using the MERN stack.
+    \item To implement a RESTful API with Express.js serving as the communication bridge between the frontend and MongoDB.
+    \item To build an interactive Kanban board supporting drag-and-drop task reordering across workflow columns.
+    \item To enable task assignment to team members, priority classification, and threaded comment discussions.
+    \item To persist all task data in MongoDB Atlas, ensuring durability and cloud accessibility.
+    \item To deploy the frontend on Vercel and the backend on Render for a production-grade, globally available service.
+\end{itemize}
+
+%---------------- SCOPE ----------------
+\section{Scope}
+
+The scope of this project encompasses the end-to-end development of a task management SaaS application. This includes the design and implementation of the RESTful backend API for all CRUD operations on tasks and comments, the construction of the interactive React-based frontend with Kanban and List views, and the cloud deployment of both application layers.
+
+Taskify serves as a concrete demonstration of Cloud Computing concepts, specifically highlighting how a multi-tier cloud architecture---with a separate database, API server, and frontend hosting layer---can be assembled using modern PaaS providers. The current scope is limited to task and comment management for a fixed team of five users, with future considerations for user authentication, sprint planning, and analytics dashboards.
+
+\end{normalsize}
+
+
+\chapter{\centering{Motivation}}
+\begin{normalsize}
+
+The motivation for Taskify originated from the direct, practical experience of using Jira in a team environment and observing how its complexity often became a bottleneck rather than an enabler. For small project teams in an academic or early-stage startup context, a large fraction of Jira's features go entirely unused, while the time spent configuring workflows distracts from actual development work.
+
+Existing simplified alternatives suffer from:
+
+\begin{itemize}
+    \item \textbf{Lack of Persistence:} Browser-based tools that rely on local storage lose all data when the browser cache is cleared or when accessed from a different machine.
+    \item \textbf{No Real-Time API:} Static file-based task managers cannot support multiple users updating the same board simultaneously.
+    \item \textbf{Poor Team Integration:} Most lightweight alternatives do not support task assignment to specific team members, making accountability tracking impossible.
+\end{itemize}
+
+Building Taskify provided a hands-on opportunity to implement the entire development lifecycle of a cloud-native SaaS product---from database schema design and REST API development to frontend state management and cloud deployment. The project offered deep practical exposure to the MERN stack, global environment variable management for multi-environment setups, and the architectural decision-making involved in separating frontend and backend hosting for independent scalability.
+
+\end{normalsize}
+
+%---------------------------Chapter 3: System Architecture----------------------------
+\chapter{\centering{System Architecture and Design}}
+
+\section{High-Level Architecture}
+
+Taskify follows a three-tier cloud architecture. The frontend client (React on Vercel) communicates exclusively through HTTP with the REST API server (Express on Render), which in turn interfaces with the persistent data layer (MongoDB Atlas). This separation of concerns ensures that each tier can be scaled, updated, or replaced independently.
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{Technology} & \textbf{Responsibility} \\
+\hline
+Frontend & React 19, Vite, Tailwind CSS & UI rendering, state management \\
+\hline
+API Layer & Node.js, Express.js & REST API, business logic \\
+\hline
+Database & MongoDB Atlas & Persistent cloud document storage \\
+\hline
+Frontend Hosting & Vercel & Edge deployment, global CDN \\
+\hline
+Backend Hosting & Render & Node.js web service hosting \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\section{System Workflow}
+
+The standard operational flow of Taskify is described below:
+
+\begin{enumerate}
+    \item The user accesses the Taskify frontend via the Vercel-hosted URL and the React application loads in the browser.
+    \item On mount, the frontend dispatches a \texttt{GET /api/tasks} request to the Express backend.
+    \item The Express server queries the MongoDB Atlas \texttt{taskify} database and returns all task documents as a JSON array.
+    \item The user interacts with the Kanban board---creating, updating, or deleting tasks. Each interaction triggers a corresponding REST API call (\texttt{POST}, \texttt{PUT}, or \texttt{DELETE}).
+    \item The backend processes the request, validates the payload, executes the Mongoose operation, and returns the updated document to the frontend.
+    \item The React state is updated with the server response, and the UI re-renders to reflect the latest data.
+    \item When a user adds a comment, the frontend calls \texttt{POST /api/tasks/:id/comments}, which uses Mongoose's \texttt{\$push} operator to append the comment to the task's embedded comments array.
+\end{enumerate}
+
+\vspace{0.3cm}
+
+\section{Data Model}
+
+The core data entity is the \textbf{Task} document stored in MongoDB. Its schema is defined as follows:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Description} \\
+\hline
+title & String & Required. The name of the task. \\
+\hline
+description & String & Optional. Detailed description. \\
+\hline
+status & String (enum) & \texttt{todo}, \texttt{inprogress}, \texttt{done} \\
+\hline
+priority & String (enum) & \texttt{low}, \texttt{medium}, \texttt{high} \\
+\hline
+assigneeId & String & References a predefined team member. \\
+\hline
+comments & Array & Embedded array of comment sub-documents. \\
+\hline
+createdAt & Date & Auto-populated timestamp. \\
+\hline
+\end{tabular}
+\end{center}
+
+
+%---------------------------Chapter 4: Implementation Details----------------------------
+\chapter{\centering{Implementation Details}}
+
+\section{Frontend Implementation}
+
+The frontend is built with React 19 and bundled using Vite, which provides near-instantaneous hot module replacement during development. Tailwind CSS v4 is used for styling via the official Vite plugin, enabling a utility-first workflow with a custom dark-themed design system.
+
+\begin{itemize}
+    \item \textbf{Kanban Board View:} Three columns (To Do, In Progress, Done) are rendered using Flexbox. Task cards are made draggable via the native HTML5 Drag and Drop API. Dropping a card onto a different column triggers a \texttt{PUT} API call to update the task's status in MongoDB.
+    \item \textbf{List View:} An alternate tabular representation of all tasks, displaying status, priority, and assignee in a scannable row format.
+    \item \textbf{Task Detail Drawer:} A slide-in panel that enables inline editing of the task title and description. All changes are persisted immediately via API calls. A threaded comment section at the bottom allows team members to discuss the task in context.
+    \item \textbf{Sidebar with Filters:} A collapsible sidebar provides real-time filtering of tasks by status, priority, and assignee, all performed client-side without additional API calls.
+    \item \textbf{Toast Notification System:} A custom-built notification component provides animated success, error, and informational feedback for all user-initiated operations.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\section{Backend and API Implementation}
+
+The backend is a standalone Node.js application using the Express.js framework. It is responsible for handling all data operations and is entirely decoupled from the frontend.
+
+\begin{itemize}
+    \item \textbf{Mongoose ODM:} Mongoose is used to define the Task schema and interact with MongoDB Atlas. It provides schema validation, virtual fields, and a clean query interface. The Task model's \texttt{toJSON} transformer ensures that MongoDB's \texttt{\_id} field is exposed as \texttt{id} for frontend compatibility.
+    \item \textbf{RESTful Routes:} Six dedicated endpoints are implemented under the \texttt{/api/tasks} prefix, covering the full CRUD lifecycle for tasks as well as add and delete operations for embedded comments.
+    \item \textbf{CORS Configuration:} The backend explicitly whitelists the frontend's Vercel domain and local development origins, preventing unauthorized cross-origin access.
+    \item \textbf{Environment Configuration:} Sensitive credentials such as the MongoDB Atlas connection string are managed through \texttt{dotenv} environment variables, keeping them out of source control.
+\end{itemize}
+
+\vspace{0.3cm}
+
+\section{API Endpoints Reference}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Method} & \textbf{Endpoint} & \textbf{Action} \\
+\hline
+GET    & /api/tasks                            & Retrieve all tasks \\
+\hline
+POST   & /api/tasks                            & Create a new task \\
+\hline
+PUT    & /api/tasks/:id                        & Update task fields \\
+\hline
+DELETE & /api/tasks/:id                        & Delete a task \\
+\hline
+POST   & /api/tasks/:id/comments               & Add a comment to a task \\
+\hline
+DELETE & /api/tasks/:id/comments/:commentId    & Remove a comment \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\section{Deployment Strategy}
+
+The deployment utilizes a split-hosting cloud model:
+
+\begin{itemize}
+    \item \textbf{Frontend on Vercel:} The React application is built with \texttt{vite build} and served from Vercel's global CDN. A \texttt{vercel.json} rewrite rule routes all paths to \texttt{index.html} to support client-side React Router navigation.
+    \item \textbf{Backend on Render:} The Express server is deployed as a Render Web Service. A \texttt{MONGO\_URI} environment variable is configured in the Render dashboard to supply the Atlas connection string securely at runtime.
+    \item \textbf{Environment Variable Management:} The frontend uses a \texttt{VITE\_API\_URL} environment variable to dynamically target either the local backend (\texttt{http://localhost:5000/api}) during development or the Render backend URL in production.
+\end{itemize}
+
+
+%---------------------------Chapter 5: Tools and Technologies----------------------------
+\chapter{\centering{Tools and Technologies Used}}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Category} & \textbf{Tool / Technology} & \textbf{Purpose} \\
+\hline
+Frontend Framework & React 19 + Vite & UI rendering and fast development builds \\
+\hline
+Styling & Tailwind CSS v4 & Utility-first dark-themed design system \\
+\hline
+Backend Framework & Node.js + Express.js & REST API server and routing \\
+\hline
+ODM & Mongoose & MongoDB schema definition and queries \\
+\hline
+Database & MongoDB Atlas & Cloud-hosted NoSQL persistent storage \\
+\hline
+Icons & Lucide React & Consistent SVG icon library \\
+\hline
+Frontend Hosting & Vercel & Edge CDN and serverless deployment \\
+\hline
+Backend Hosting & Render & Managed Node.js cloud web service \\
+\hline
+Version Control & Git + GitHub & Source code management and CI/CD \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+\section{MongoDB Atlas}
+
+MongoDB Atlas is the fully managed cloud database service used to store all task documents for Taskify. Its document-oriented data model is particularly well suited to the task management domain, where each task naturally embeds its comments as a sub-array rather than requiring a costly JOIN across tables. Atlas provides automatic backups, global cluster replication, and a built-in data explorer for direct database inspection.
+
+\vspace{0.3cm}
+
+\section{React and Vite}
+
+React 19 serves as the declarative UI layer, managing a central application state via \texttt{useState} and \texttt{useEffect} hooks. All API interactions are performed inside the root \texttt{App} component and passed down as callback props, creating a clean unidirectional data flow. Vite replaces the traditional Create React App bundler, offering significantly faster cold starts and hot module replacement during development.
+
+\vspace{0.3cm}
+
+\section{Express.js}
+
+Express.js provides the minimal yet powerful HTTP server and routing layer for the backend. Its middleware-based architecture allows seamless integration of CORS handling, JSON body parsing, and a global error handler, all defined declaratively in \texttt{server.js}.
+
+
+%------------------- Chapter 6: Output and Results---------------------
+\chapter{\centering{Output and Results}}
+
+\section{Output Screenshots}
+
+The following screenshots demonstrate the working output of the Taskify platform:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{1.png}
+\includegraphics[width=0.9\textwidth]{2.png}
+\caption{Taskify Kanban Board -- Full Board View with Task Cards}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{3.png}
+\caption{Task Detail Drawer -- Inline Editing, Properties and Comment Thread}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{4.png}
+\caption{Create New Task Modal -- Form with Assignee Picker and Priority Selection}
+\end{figure}
+
+\clearpage
+
+\section{Code Implementation}
+
+The following screenshots display the core backend logic and database connectivity:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{5.png}
+\caption{Express Server Entry Point -- MongoDB Connection and Middleware Configuration}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{6.png}
+\caption{Mongoose Task Schema -- Embedded Comments Sub-document and toJSON Transform}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{7.png}
+\caption{REST API Routes -- Task CRUD and Comment Endpoints in tasks.js}
+\end{figure}
+
+\clearpage
+
+\section{Deployment URLs}
+
+Taskify is deployed and accessible at the following locations:
+
+\begin{itemize}
+    \item \textbf{Live Application URL (Frontend):} \url{https://taskify-saas.vercel.app/}
+    \item \textbf{Backend API Base URL:} \url{https://taskify-api.onrender.com/api}
+    \item \textbf{GitHub Repository:} \url{https://github.com/Parikshit09-coder/taskify}
+\end{itemize}
+
+\vspace{0.3cm}
+
+\section{Results}
+
+The project successfully met all defined design objectives:
+
+\begin{itemize}
+    \item Successfully implemented all six REST API endpoints with correct HTTP semantics.
+    \item Achieved seamless drag-and-drop task status transitions persisted in real-time to MongoDB Atlas.
+    \item Demonstrated full MERN stack integration with a clean separation between the frontend, API layer, and database.
+    \item Successfully deployed using a split-hosting cloud model with environment-variable-driven configuration for each environment.
+    \item Implemented an embedded comment system using MongoDB's \texttt{\$push} and \texttt{\$pull} operators, eliminating the need for a separate comments collection.
+\end{itemize}
+
+
+%---------------------------Chapter 7: Conclusion ----------------------------------
+\newpage
+\chapter{\centering{Conclusion}}
+\begin{normalsize}
+\setlength{\baselineskip}{1.3\baselineskip}
+
+Taskify effectively demonstrates the development of a production-grade SaaS application using the MERN stack and modern cloud deployment practices. By designing and implementing a RESTful API with Express.js, a persistent MongoDB Atlas document store, and a dynamic React frontend, the project successfully models the architecture of real-world collaborative SaaS tools such as Jira and Trello, while maintaining the simplicity necessary for a small team context.
+
+The project solidified understanding of several core Cloud Computing principles. The use of MongoDB Atlas as a managed Database-as-a-Service (DBaaS) removed infrastructure management overhead. Deploying the frontend and backend to separate PaaS providers (Vercel and Render respectively) demonstrated the practical benefits of decoupled, independently scalable cloud services. The \texttt{VITE\_API\_URL} environment variable strategy highlighted how the same codebase can target different environments without modification.
+
+Taskify serves as a strong architectural foundation for future enhancements. The current system can readily be extended with JWT-based user authentication, real-time collaborative updates via WebSockets, click-through analytics for task completion rates, and sprint-based project grouping. The modular structure of the codebase, with a clear separation between models, routes, and the React component tree, ensures that such extensions can be introduced without architectural refactoring.
+
+\end{normalsize}
+
+\newpage
+\chapter{\centering{References}}
+\begin{normalsize}
+\setlength{\baselineskip}{1.3\baselineskip}
+
+\begin{enumerate}
+    \item React Documentation --- \url{https://react.dev}
+
+    \item Vite Documentation --- \url{https://vite.dev/guide}
+
+    \item Express.js Documentation --- \url{https://expressjs.com}
+
+    \item MongoDB Documentation --- \url{https://www.mongodb.com/docs}
+
+    \item Mongoose Documentation --- \url{https://mongoosejs.com/docs}
+
+    \item Tailwind CSS Documentation --- \url{https://tailwindcss.com/docs}
+
+    \item Vercel Documentation --- \url{https://vercel.com/docs}
+
+    \item Render Documentation --- \url{https://render.com/docs}
+
+    \item GitHub Documentation --- \url{https://docs.github.com}
+
+    \item Lucide Icons --- \url{https://lucide.dev}
+
+\end{enumerate}
+
+\end{normalsize}
+
+\end{document}
